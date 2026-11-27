@@ -1,0 +1,1 @@
+const readline=require('node:readline');const bcrypt=require('bcryptjs'); const r=readline.createInterface({input:process.stdin,output:process.stdout});r.question('Kata sandi admin (input terlihat): ',async p=>{if(p.length<12){console.error('Minimal 12 karakter');process.exitCode=1}else console.log(await bcrypt.hash(p,12));r.close()})
